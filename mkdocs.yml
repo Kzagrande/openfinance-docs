@@ -1,0 +1,90 @@
+site_name: OpenFinance Docs
+site_description: Documentação do bot financeiro WhatsApp + admin Next.js
+site_url: https://kzagrande.github.io/openfinance-docs/
+repo_url: https://github.com/Kzagrande/openfinance-docs
+repo_name: Kzagrande/openfinance-docs
+docs_dir: docs
+
+theme:
+  name: material
+  language: pt-BR
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      toggle:
+        icon: material/weather-night
+        name: Modo escuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Modo claro
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.tracking
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+
+plugins:
+  - search:
+      lang: pt
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.details
+  - pymdownx.snippets
+
+nav:
+  - Início: index.md
+  - Visão Geral:
+    - visao-geral/arquitetura.md
+    - visao-geral/stack.md
+    - visao-geral/glossario.md
+  - Backend:
+    - backend/index.md
+    - backend/arquitetura-agente.md
+    - backend/invariantes.md
+    - backend/banco-de-dados.md
+    - backend/webhook-whatsapp.md
+    - backend/scripts.md
+  - Frontend:
+    - frontend/index.md
+    - frontend/rotas.md
+    - frontend/componentes.md
+    - frontend/api-client.md
+    - frontend/estilo.md
+  - Infra & Deploy:
+    - infra/index.md
+    - infra/deploy.md
+    - infra/cloudflared.md
+    - infra/docker-compose.md
+    - infra/variaveis-ambiente.md
+  - Operação:
+    - operacao/runbooks.md
+    - operacao/monitoramento.md
+    - operacao/pegadinhas-powershell.md
+  - Referência:
+    - referencia/api-rest.md
+  - Changelog: CHANGELOG.md
