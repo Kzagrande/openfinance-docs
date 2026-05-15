@@ -1,8 +1,52 @@
-# CloudFlared Tunnel
+# Cloudflared Tunnel
 
-> Esta página será preenchida pelo docs-writer na primeira invocação (bootstrap).
+HTTPS ephemeral tunnel gratuito para expor FastAPI (porta 8000) publicamente.
 
-Documentará:
-- URL efêmera (muda a cada restart)
-- Re-registro automático de webhook
-- Caveat: só backend é exposto
+## O que Ã©
+
+Cloudflared roda como container Docker, conecta ao Cloudflare, gera URL HTTPS efÃªmera (muda a cada restart).
+
+**Vantagem**: GrÃ¡tis, sem conta Cloudflare, sem DNS setup
+**Desvantagem**: URL muda toda restart
+
+## ConfiguraÃ§Ã£o (docker-compose.yml)
+
+```yaml
+cloudflared:
+  image: cloudflare/cloudflared:latest
+  command: tunnel --no-autoupdate --url http://budget-agent:8000
+```
+
+## Exemplo de URL
+
+```
+https://wildlife-goal-insights-organizer.trycloudflare.com
+```
+
+(Muda cada restart)
+
+## Webhook URL
+
+```
+{cloudflared-url}/webhook/{EVOLUTION_WEBHOOK_TOKEN}
+```
+
+## Detecting nova URL
+
+```bash
+docker logs cloudflared 2>&1 | grep -E 'https://.*trycloudflare' | tail -1
+```
+
+## Re-registrando webhook
+
+```bash
+CF_URL=$(docker logs cloudflared 2>&1 | grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' | tail -1)
+docker exec budget-agent python -m scripts.setup_evolution --webhook-url $CF_URL
+```
+
+## Testing tunnel
+
+```bash
+curl -v https://wildlife-goal-insights-organizer.trycloudflare.com/health
+# Deve retornar {"ok": true}
+```

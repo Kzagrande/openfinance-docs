@@ -1,10 +1,65 @@
 # Deploy
 
-> Esta página será preenchida pelo docs-writer na primeira invocação (bootstrap).
+Processo de deploy automÃ¡tico via PowerShell script.
 
-Documentará deploy-localbuild.ps1:
-- Local Docker build
-- Compressão + SCP
-- docker load no server
-- Orquestração de containers
-- Re-registro de webhook
+## Script: `scripts/deploy-localbuild.ps1`
+
+Build local â†’ Compress â†’ SCP â†’ Docker load â†’ Compose up
+
+**Comando**:
+```powershell
+cd C:\Projetos\OpenFinance
+pwsh scripts\deploy-localbuild.ps1 -ServerIP 2.24.98.144 -SSHUser root
+```
+
+**PrÃ©-requisitos**:
+- Docker Desktop rodando
+- Git
+- OpenSSH
+- Chave SSH: `$HOME\.ssh\id_ed25519_deploy`
+
+## Etapas
+
+### 1. ValidaÃ§Ã£o local
+- Docker rodando?
+- SSH acessÃ­vel?
+- Docker no servidor?
+
+### 2. Cleanup no servidor
+- Remove containers antigos
+- Limpa builder cache
+- Cria swap 2GB
+
+### 3. Envio de cÃ³digo
+- `git archive HEAD` â†’ tarball (budget-agent)
+- `git archive HEAD` â†’ tarball (openfinance-admin)
+- SCP com compressÃ£o
+
+### 4. Build local
+- Docker build das 2 imagens localmente
+- `docker save` â†’ tarball
+- SCP (comprimido) para servidor
+
+### 5. Load e start
+- `docker load` das imagens
+- `docker compose up -d`
+- Aguarda healthchecks
+
+### 6. Webhook setup
+- Detecta cloudflared URL
+- Auto-registra webhook no Evolution
+
+## Rollback
+
+Se deploy falhar:
+```bash
+docker compose down
+```
+
+## Performance
+
+- Build local: ~3-5 min (Next.js Ã© lento)
+- SCP + docker load: ~2 min
+- Total: ~10-15 min
+
+Sem build no servidor = economia de RAM
