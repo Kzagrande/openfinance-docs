@@ -294,7 +294,7 @@ Detalhe de um ciclo.
 
 ### PUT /payment-methods/cycles/{method}
 
-Atualiza limite e data de fim de um ciclo.
+Atualiza `limit_amount` e `cycle_end_date` de um ciclo existente. **`cycle_start_date` é preservado** — só é definido como `today` no INSERT inicial (criado por `ensure_default_cycles()` ou primeira chamada). UPDATEs subsequentes não rebobinam o início.
 
 **Request body** (PaymentCycleBody):
 ```json
@@ -304,7 +304,10 @@ Atualiza limite e data de fim de um ciclo.
 }
 ```
 
-**Response** (200): Cycle atualizado
+**Response** (200): Cycle atualizado (com `cycle_start_date` inalterado).
+
+!!! warning "Janela do ciclo é estável"
+    `GET /budget?method=...` agrega despesas no intervalo `[cycle_start_date, cycle_end_date]`. Como o `start` agora persiste, editar limite ou data-fim **não** descarta despesas anteriores que já caíam dentro do ciclo. Antes do fix de 2026-05-19, cada PUT reescrevia `cycle_start_date = today`, zerando a barra "Gasto no ciclo" no admin embora as despesas continuassem em `GET /expenses`.
 
 **Exemplo curl**:
 ```bash
@@ -321,7 +324,7 @@ curl -X PUT "http://localhost:8000/api/v1/payment-methods/cycles/credit" \
 
 ### POST /payment-methods/{method}/reset
 
-Deleta todos os lançamentos do método (reset do ciclo).
+Deleta lançamentos do método dentro da janela `[cycle_start_date, cycle_end_date]` do ciclo atual (reset do ciclo). Despesas fora dessa janela permanecem.
 
 **Response** (200):
 ```json

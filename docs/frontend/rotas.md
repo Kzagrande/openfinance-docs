@@ -123,15 +123,19 @@ Funcionalidades:
 
 Campos por método:
 - `limit_amount` — Limite em R$
-- `cycle_start_date` — Início (readonly)
+- `cycle_start_date` — Início (readonly, definido no primeiro INSERT e preservado em todos os UPDATEs subsequentes)
 - `cycle_end_date` — Fim (editável)
 - Status — active/closed
 
 Ações:
-- **Save**: PUT `/payment-methods/cycles/{method}`
+- **Save**: PUT `/payment-methods/cycles/{method}` (atualiza apenas `limit_amount` e `cycle_end_date`)
 - **Reset**: POST `/payment-methods/{method}/reset`
 
-**Warning**: Reset apaga todos os lançamentos do método naquele mês.
+!!! note "Por que `cycle_start_date` é readonly"
+    O backend nunca reescreve `cycle_start_date` em UPDATE. Editar o limite ou a data-fim **preserva** o início, então a barra "Gasto no ciclo" no Dashboard continua refletindo todas as despesas já lançadas dentro da janela. Sem essa garantia, qualquer Save aqui zerava o agregado de gasto exibido no admin (fix 2026-05-19).
+
+!!! warning "Reset é destrutivo"
+    Reset apaga os lançamentos do método dentro da janela `[cycle_start_date, cycle_end_date]`. Despesas fora dessa janela permanecem intactas.
 
 ## Sidebar Navigation
 

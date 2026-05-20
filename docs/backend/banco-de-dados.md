@@ -283,9 +283,12 @@ Usuário: "Crédito"
 - `list_expenses_by_month(year_month, category, method)` → [Row]
 
 ### Ciclos
-- `set_payment_method_cycle(method, limit_amount, cycle_end_date, ...)` → dict
+- `set_payment_method_cycle(method, limit_amount, cycle_end_date, cycle_start_date=None)` → dict
+  - UPSERT em `payment_method_cycles`. No INSERT inicial, `cycle_start_date` recebe `today` se não vier no argumento. No `ON CONFLICT DO UPDATE`, apenas `limit_amount`, `cycle_end_date` e `updated_at` são reescritos — `cycle_start_date` é **preservado** intencionalmente (fix 2026-05-19) para não invalidar a janela do ciclo já em curso.
 - `get_payment_method_cycle(method)` → dict | None
 - `list_payment_method_cycles()` → [dict]
+- `reset_expenses_by_method(method)` → int
+  - Deleta `expenses` do meio dentro de `[cycle_start_date, cycle_end_date]` do ciclo atual. Retorna o número de linhas deletadas. Despesas fora da janela permanecem.
 
 ### Totalizações
 - `month_summary(method)` → dict (remaining, limit, by_category, etc.)
