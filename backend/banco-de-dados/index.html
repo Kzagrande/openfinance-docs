@@ -2268,9 +2268,12 @@
 </ul>
 <h3 id="ciclos">Ciclos<a class="headerlink" href="#ciclos" title="Permanent link">&para;</a></h3>
 <ul>
-<li><code>set_payment_method_cycle(method, limit_amount, cycle_end_date, ...)</code> → dict</li>
+<li><code>set_payment_method_cycle(method, limit_amount, cycle_end_date, cycle_start_date=None)</code> → dict</li>
+<li>UPSERT em <code>payment_method_cycles</code>. No INSERT inicial, <code>cycle_start_date</code> recebe <code>today</code> se não vier no argumento. No <code>ON CONFLICT DO UPDATE</code>, apenas <code>limit_amount</code>, <code>cycle_end_date</code> e <code>updated_at</code> são reescritos — <code>cycle_start_date</code> é <strong>preservado</strong> intencionalmente (fix 2026-05-19) para não invalidar a janela do ciclo já em curso.</li>
 <li><code>get_payment_method_cycle(method)</code> → dict | None</li>
 <li><code>list_payment_method_cycles()</code> → [dict]</li>
+<li><code>reset_expenses_by_method(method)</code> → int</li>
+<li>Deleta <code>expenses</code> do meio dentro de <code>[cycle_start_date, cycle_end_date]</code> do ciclo atual. Retorna o número de linhas deletadas. Despesas fora da janela permanecem.</li>
 </ul>
 <h3 id="totalizacoes">Totalizações<a class="headerlink" href="#totalizacoes" title="Permanent link">&para;</a></h3>
 <ul>

@@ -1771,13 +1771,20 @@
 - Reset (DELETE todos lançamentos, recalcular ciclo)</p>
 <p>Campos por método:
 - <code>limit_amount</code> — Limite em R$
-- <code>cycle_start_date</code> — Início (readonly)
+- <code>cycle_start_date</code> — Início (readonly, definido no primeiro INSERT e preservado em todos os UPDATEs subsequentes)
 - <code>cycle_end_date</code> — Fim (editável)
 - Status — active/closed</p>
 <p>Ações:
-- <strong>Save</strong>: PUT <code>/payment-methods/cycles/{method}</code>
+- <strong>Save</strong>: PUT <code>/payment-methods/cycles/{method}</code> (atualiza apenas <code>limit_amount</code> e <code>cycle_end_date</code>)
 - <strong>Reset</strong>: POST <code>/payment-methods/{method}/reset</code></p>
-<p><strong>Warning</strong>: Reset apaga todos os lançamentos do método naquele mês.</p>
+<div class="admonition note">
+<p class="admonition-title">Por que <code>cycle_start_date</code> é readonly</p>
+<p>O backend nunca reescreve <code>cycle_start_date</code> em UPDATE. Editar o limite ou a data-fim <strong>preserva</strong> o início, então a barra "Gasto no ciclo" no Dashboard continua refletindo todas as despesas já lançadas dentro da janela. Sem essa garantia, qualquer Save aqui zerava o agregado de gasto exibido no admin (fix 2026-05-19).</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Reset é destrutivo</p>
+<p>Reset apaga os lançamentos do método dentro da janela <code>[cycle_start_date, cycle_end_date]</code>. Despesas fora dessa janela permanecem intactas.</p>
+</div>
 <h2 id="sidebar-navigation">Sidebar Navigation<a class="headerlink" href="#sidebar-navigation" title="Permanent link">&para;</a></h2>
 <p><strong>Componente</strong>: <code>components/sidebar.tsx</code> (Client Component)</p>
 <p>Links:

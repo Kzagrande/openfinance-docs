@@ -2,102 +2,102 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://kzagrande.github.io/openfinance-docs/</loc>
-         <lastmod>2026-05-15</lastmod>
+         <lastmod>2026-05-20</lastmod>
     </url>
     <url>
          <loc>https://kzagrande.github.io/openfinance-docs/CHANGELOG/</loc>
-         <lastmod>2026-05-15</lastmod>
+         <lastmod>2026-05-20</lastmod>
     </url>
     <url>
          <loc>https://kzagrande.github.io/openfinance-docs/backend/</loc>
-         <lastmod>2026-05-15</lastmod>
+         <lastmod>2026-05-20</lastmod>
     </url>
     <url>
          <loc>https://kzagrande.github.io/openfinance-docs/backend/arquitetura-agente/</loc>
-         <lastmod>2026-05-15</lastmod>
+         <lastmod>2026-05-20</lastmod>
     </url>
     <url>
          <loc>https://kzagrande.github.io/openfinance-docs/backend/banco-de-dados/</loc>
-         <lastmod>2026-05-15</lastmod>
+         <lastmod>2026-05-20</lastmod>
     </url>
     <url>
          <loc>https://kzagrande.github.io/openfinance-docs/backend/invariantes/</loc>
-         <lastmod>2026-05-15</lastmod>
+         <lastmod>2026-05-20</lastmod>
     </url>
     <url>
          <loc>https://kzagrande.github.io/openfinance-docs/backend/scripts/</loc>
-         <lastmod>2026-05-15</lastmod>
+         <lastmod>2026-05-20</lastmod>
     </url>
     <url>
          <loc>https://kzagrande.github.io/openfinance-docs/backend/webhook-whatsapp/</loc>
-         <lastmod>2026-05-15</lastmod>
+         <lastmod>2026-05-20</lastmod>
     </url>
     <url>
          <loc>https://kzagrande.github.io/openfinance-docs/frontend/</loc>
-         <lastmod>2026-05-15</lastmod>
+         <lastmod>2026-05-20</lastmod>
     </url>
     <url>
          <loc>https://kzagrande.github.io/openfinance-docs/frontend/api-client/</loc>
-         <lastmod>2026-05-15</lastmod>
+         <lastmod>2026-05-20</lastmod>
     </url>
     <url>
          <loc>https://kzagrande.github.io/openfinance-docs/frontend/componentes/</loc>
-         <lastmod>2026-05-15</lastmod>
+         <lastmod>2026-05-20</lastmod>
     </url>
     <url>
          <loc>https://kzagrande.github.io/openfinance-docs/frontend/estilo/</loc>
-         <lastmod>2026-05-15</lastmod>
+         <lastmod>2026-05-20</lastmod>
     </url>
     <url>
          <loc>https://kzagrande.github.io/openfinance-docs/frontend/rotas/</loc>
-         <lastmod>2026-05-15</lastmod>
+         <lastmod>2026-05-20</lastmod>
     </url>
     <url>
          <loc>https://kzagrande.github.io/openfinance-docs/infra/</loc>
-         <lastmod>2026-05-15</lastmod>
+         <lastmod>2026-05-20</lastmod>
     </url>
     <url>
          <loc>https://kzagrande.github.io/openfinance-docs/infra/cloudflared/</loc>
-         <lastmod>2026-05-15</lastmod>
+         <lastmod>2026-05-20</lastmod>
     </url>
     <url>
          <loc>https://kzagrande.github.io/openfinance-docs/infra/deploy/</loc>
-         <lastmod>2026-05-15</lastmod>
+         <lastmod>2026-05-20</lastmod>
     </url>
     <url>
          <loc>https://kzagrande.github.io/openfinance-docs/infra/docker-compose/</loc>
-         <lastmod>2026-05-15</lastmod>
+         <lastmod>2026-05-20</lastmod>
     </url>
     <url>
          <loc>https://kzagrande.github.io/openfinance-docs/infra/variaveis-ambiente/</loc>
-         <lastmod>2026-05-15</lastmod>
+         <lastmod>2026-05-20</lastmod>
     </url>
     <url>
          <loc>https://kzagrande.github.io/openfinance-docs/operacao/monitoramento/</loc>
-         <lastmod>2026-05-15</lastmod>
+         <lastmod>2026-05-20</lastmod>
     </url>
     <url>
          <loc>https://kzagrande.github.io/openfinance-docs/operacao/pegadinhas-powershell/</loc>
-         <lastmod>2026-05-15</lastmod>
+         <lastmod>2026-05-20</lastmod>
     </url>
     <url>
          <loc>https://kzagrande.github.io/openfinance-docs/operacao/runbooks/</loc>
-         <lastmod>2026-05-15</lastmod>
+         <lastmod>2026-05-20</lastmod>
     </url>
     <url>
          <loc>https://kzagrande.github.io/openfinance-docs/referencia/api-rest/</loc>
-         <lastmod>2026-05-15</lastmod>
+         <lastmod>2026-05-20</lastmod>
     </url>
     <url>
          <loc>https://kzagrande.github.io/openfinance-docs/visao-geral/arquitetura/</loc>
-         <lastmod>2026-05-15</lastmod>
+         <lastmod>2026-05-20</lastmod>
     </url>
     <url>
          <loc>https://kzagrande.github.io/openfinance-docs/visao-geral/glossario/</loc>
-         <lastmod>2026-05-15</lastmod>
+         <lastmod>2026-05-20</lastmod>
     </url>
     <url>
          <loc>https://kzagrande.github.io/openfinance-docs/visao-geral/stack/</loc>
-         <lastmod>2026-05-15</lastmod>
+         <lastmod>2026-05-20</lastmod>
     </url>
 </urlset>

@@ -2188,14 +2188,18 @@
 <p><strong>Status codes</strong>: 200 OK, 404 Not Found, 401 Unauthorized</p>
 <hr />
 <h3 id="put-payment-methodscyclesmethod">PUT /payment-methods/cycles/{method}<a class="headerlink" href="#put-payment-methodscyclesmethod" title="Permanent link">&para;</a></h3>
-<p>Atualiza limite e data de fim de um ciclo.</p>
+<p>Atualiza <code>limit_amount</code> e <code>cycle_end_date</code> de um ciclo existente. <strong><code>cycle_start_date</code> é preservado</strong> — só é definido como <code>today</code> no INSERT inicial (criado por <code>ensure_default_cycles()</code> ou primeira chamada). UPDATEs subsequentes não rebobinam o início.</p>
 <p><strong>Request body</strong> (PaymentCycleBody):
 <div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="p">{</span>
 <a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">  </span><span class="nt">&quot;limit_amount&quot;</span><span class="p">:</span><span class="w"> </span><span class="mf">4000.00</span><span class="p">,</span>
 <a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">  </span><span class="nt">&quot;cycle_end_date&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2026-07-15&quot;</span>
 <a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="p">}</span>
 </code></pre></div></p>
-<p><strong>Response</strong> (200): Cycle atualizado</p>
+<p><strong>Response</strong> (200): Cycle atualizado (com <code>cycle_start_date</code> inalterado).</p>
+<div class="admonition warning">
+<p class="admonition-title">Janela do ciclo é estável</p>
+<p><code>GET /budget?method=...</code> agrega despesas no intervalo <code>[cycle_start_date, cycle_end_date]</code>. Como o <code>start</code> agora persiste, editar limite ou data-fim <strong>não</strong> descarta despesas anteriores que já caíam dentro do ciclo. Antes do fix de 2026-05-19, cada PUT reescrevia <code>cycle_start_date = today</code>, zerando a barra "Gasto no ciclo" no admin embora as despesas continuassem em <code>GET /expenses</code>.</p>
+</div>
 <p><strong>Exemplo curl</strong>:
 <div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>curl<span class="w"> </span>-X<span class="w"> </span>PUT<span class="w"> </span><span class="s2">&quot;http://localhost:8000/api/v1/payment-methods/cycles/credit&quot;</span><span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;X-Admin-Token: {token}&quot;</span><span class="w"> </span><span class="se">\</span>
@@ -2207,7 +2211,7 @@
 </code></pre></div></p>
 <hr />
 <h3 id="post-payment-methodsmethodreset">POST /payment-methods/{method}/reset<a class="headerlink" href="#post-payment-methodsmethodreset" title="Permanent link">&para;</a></h3>
-<p>Deleta todos os lançamentos do método (reset do ciclo).</p>
+<p>Deleta lançamentos do método dentro da janela <code>[cycle_start_date, cycle_end_date]</code> do ciclo atual (reset do ciclo). Despesas fora dessa janela permanecem.</p>
 <p><strong>Response</strong> (200):
 <div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="p">{</span>
 <a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">  </span><span class="nt">&quot;method&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;credit&quot;</span><span class="p">,</span>

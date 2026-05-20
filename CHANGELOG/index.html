@@ -1352,6 +1352,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#2026-05-19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2026-05-19
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#2026-05-15" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1397,6 +1408,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#2026-05-19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2026-05-19
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#2026-05-15" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1429,6 +1451,12 @@
 
 <h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h1>
 <p>Histórico de atualizações da documentação técnica.</p>
+<h2 id="2026-05-19">2026-05-19<a class="headerlink" href="#2026-05-19" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Backend</strong>: <code>set_payment_method_cycle</code> preserva <code>cycle_start_date</code> em UPDATE (UPSERT só reescreve <code>limit_amount</code>, <code>cycle_end_date</code>, <code>updated_at</code>). Antes, todo <code>PUT /api/v1/payment-methods/cycles/{method}</code> rebobinava o início para <code>today</code>, zerando a barra "Gasto no ciclo" do admin. <code>reset_expenses_by_method</code> documentado como atuando sobre a janela real do ciclo. Arquivos: <code>OpenFinance/budget_agent/db.py:117-126</code>, <code>OpenFinance/budget_agent/api.py:172</code>.</li>
+<li><strong>Páginas atualizadas</strong>: <code>referencia/api-rest.md</code> (PUT/POST payment-methods/cycles), <code>frontend/rotas.md</code> (Settings), <code>backend/banco-de-dados.md</code> (helpers de ciclos).</li>
+</ul>
+<hr />
 <h2 id="2026-05-15">2026-05-15<a class="headerlink" href="#2026-05-15" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Bootstrap inicial</strong> — 22 páginas documentando arquitetura, backend, frontend, infra, operação e referência API.</li>
